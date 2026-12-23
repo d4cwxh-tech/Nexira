@@ -39,6 +39,14 @@ sealed interface UpdateCheck {
          * build only by luck.
          */
         val targetKey: String = toVersion,
+        /**
+         * Jars in `mods/` that the pack did not place, which an update that swaps the loader family
+         * ([CompatChange.LoaderSwap]) leaves where they are: a Forge mod the player added stays beside the
+         * Fabric build it will not load under. Named so the preview can warn before the move; nothing removes
+         * or renames them. Empty where the loader stays, and where the source cannot tell the pack's files
+         * from the player's.
+         */
+        val keptForeignMods: List<String> = emptyList(),
     ) : UpdateCheck
 }
 
